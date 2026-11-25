@@ -222,6 +222,15 @@ public class HashMap <K, V> {
 	 * @return true if value was found, false otherwise
 	 */
 	public boolean containsValue(V value){
+		for (LinkedList<MapEntry<K, V>> ll : hashTable) {
+			if (ll != null) {
+				for (MapEntry<K, V> entry : ll) {
+					if (entry.getValue().equals(value)) {
+						return true;
+					}
+				}
+			}
+		}
 		return false;
 	}
 
@@ -230,7 +239,15 @@ public class HashMap <K, V> {
 	 * @return a list of the keys in the hash table
 	 */
 	public List<K> keySet(){
-		return null;
+		List<K> keys = new ArrayList<>();
+		for (LinkedList<MapEntry<K, V>> ll : hashTable) {
+			if (ll != null) {
+				for (MapEntry<K, V> entry : ll) {
+					keys.add(entry.getKey());
+				}
+			}
+		}
+		return keys;
 	}
 
 	/**
@@ -238,7 +255,15 @@ public class HashMap <K, V> {
 	 * @return a list of the values in the hash table
 	 */
 	public List<V> values(){
-		return null;
+		List<V> values = new ArrayList<>();
+		for (LinkedList<MapEntry<K, V>> ll : hashTable) {
+			if (ll != null) {
+				for (MapEntry<K, V> entry : ll) {
+					values.add(entry.getValue());
+				}
+			}
+		}
+		return values;
 	}
 
 	/**
@@ -246,7 +271,18 @@ public class HashMap <K, V> {
 	 * @return the average size of the buckets of the hash table
 	 */
 	public int getAverageChainLength(){
-		return 0;
+		if (size == 0) {
+			return 0;
+		}
+		int total = 0;
+		for (LinkedList<MapEntry<K, V>> ll : hashTable) {
+			if (ll != null) {
+				for (MapEntry<K, V> entry : ll) {
+					total++;
+				}
+			}
+		}
+		return total / size;
 	}
 
 	/**
@@ -254,7 +290,19 @@ public class HashMap <K, V> {
 	 * @return the maximum size of the buckets of the hash table
 	 */
 	public int getLongestChainLength(){
-		return 0;
+		int maxLength = 0;
+		for (LinkedList<MapEntry<K, V>> ll : hashTable) {
+			if (ll != null) {
+				int bucketLength = 0;
+				for (MapEntry<K, V> entry : ll) {
+					bucketLength++;
+				}
+				if (bucketLength > maxLength) {
+					maxLength = bucketLength;
+				}
+			}
+		}
+		return maxLength;
 	}
 
 	/**
@@ -262,7 +310,21 @@ public class HashMap <K, V> {
 	 * @return an array where the element at index i is the number of buckets with size i
 	 */
 	public int[] getDistribution(){
-		return null;
+		if (size == 0) {
+			return null;
+		}
+		int[] list = new int[size];
+		for (int i = 0; i < size; i++) {
+			LinkedList<MapEntry<K, V>> ll = hashTable[i];
+			if (ll != null) {
+				int bucketLength = 0;
+				for (MapEntry<K, V> entry : ll) {
+					bucketLength++;
+				}
+				list[i] = bucketLength;
+			}
+		}
+		return list;
 	}
     /**
      * Method to print the hashmap performance results
