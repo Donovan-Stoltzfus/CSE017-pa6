@@ -15,14 +15,37 @@ public class MovieManager {
      * @param loadFactor the load factor of the three hashmaps
      */
     public MovieManager(int initialCapacity, double loadFactor){
-        
+        moviesByID = new HashMap<Integer, Movie>(initialCapacity, loadFactor);
+        moviesByGenre = new HashMap<String, List<Movie>>(initialCapacity, loadFactor);
+        moviesByRating = new HashMap<Double, List<Movie>>(initialCapacity, loadFactor);
     }
     /**
      * Method to read the movie information from a CSV file
      * @param filename the file to read data from
      */
     public void loadMovies(String filename){
-        
+        try {
+            File file = new File(filename);
+            Scanner readFile = new Scanner(file);
+            while (readFile.hasNext()) {
+                String[] tokens = readFile.nextLine().split(",");
+                int ID = Integer.parseInt(tokens[0]);
+                String title = tokens[1];
+                String genre = tokens[2];
+                int votes = Integer.parseInt(tokens[3]);
+                double rating = Double.parseDouble(tokens[4]);
+                Movie movie = new Movie(ID, title, genre, votes, rating);
+                List<Movie> genreList = getMoviesByGenre(genre);
+                genreList.add(movie);
+                List<Movie> ratingList = getMoviesByRating(rating);
+                ratingList.add(movie);
+                moviesByID.put(ID, movie);
+                moviesByGenre.put(genre, genreList);
+                moviesByRating.put(rating, ratingList);
+            }
+        } catch(FileNotFoundException e) {
+            System.out.println("File not found. ");
+        }
     }
     /**
      * Method to lookup a movie using the id
@@ -30,7 +53,7 @@ public class MovieManager {
      * @return the movie object if found, null otherwise
      */
     public Movie findMovieByID(int id){
-        return null;
+        return moviesByID.get(id);
     }
     /**
      * Method to get the list of movies of a given genre
@@ -38,7 +61,11 @@ public class MovieManager {
      * @return the list of movies of the given genre
      */
     public List<Movie> getMoviesByGenre(String genre){
-        return null;
+        List<Movie> list = moviesByGenre.get(genre);
+        if (list == null) {
+            return new ArrayList<Movie>();
+        }
+        return list;
     }
     /**
      * Method to get the list of movies of a given rating
@@ -46,7 +73,11 @@ public class MovieManager {
      * @return the list of movies of the given rating
      */
     public List<Movie> getMoviesByRating(double rating){
-        return null;
+        List<Movie> list = moviesByRating.get(rating);
+        if (list == null) {
+            return new ArrayList<Movie>();
+        }
+        return list;
     }
     /**
      * Method to get the top n rated movies with a given genre
