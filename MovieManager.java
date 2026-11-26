@@ -229,7 +229,14 @@ public class MovieManager {
      * @return the largest value of number of votes
      */
     private int maxVotes(List<Movie> list){
-        return 0;
+        int maxVotes = 0;
+        for (Movie movie : list) {
+            int nextVotes = movie.getVotes();
+            if (nextVotes > maxVotes) {
+                maxVotes = nextVotes;
+            }
+        }
+        return maxVotes;
     }
     /**
      * Method to find the maximum value of the ratings in list
@@ -237,7 +244,14 @@ public class MovieManager {
      * @return the largest value of the ratings multiplied by 10 and returned as an int
      */
     private int maxRating(List<Movie> list){
-        return 0;
+        int maxRating = 0;
+        for (Movie movie : list) {
+            int nextRating = (int) movie.getRating() * 10;
+            if (nextRating > maxRating) {
+                maxRating = nextRating;
+            }
+        }
+        return maxRating;
     }
 
     /**
