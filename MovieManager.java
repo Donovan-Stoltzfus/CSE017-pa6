@@ -145,7 +145,14 @@ public class MovieManager {
      * @param end the index of the end of the current part
      */
     private void quickSort(List<MapEntry<String, List<Movie>>> list, int first, int last){
-        
+        //Base case --> only one element in list, so list is sorted
+        if (last <= first) {
+            return;
+        }
+        //Recursively sort upper and lower halves in same way
+        int lowEndIndex = partition(list, first, last);
+        quickSort(list, first, lowEndIndex);
+        quickSort(list, lowEndIndex + 1, last);
     }
     /**
      * Method to partition a list in two parts
@@ -155,14 +162,66 @@ public class MovieManager {
      * @return the index of the pivot
      */
     private int partition(List<MapEntry<String, List<Movie>>> list, int first, int last){
-        return 0;
+        int midpoint = first + (last - first) / 2;
+        //pivot stores the genre to be compared to
+        String pivot = list.get(midpoint).getKey();
+        boolean done = false;
+        while (!done) {
+            //Move first and last pointers until elements needing to be swapped are found
+            while (list.get(first).getKey().compareTo(pivot) < 0) {
+                first++;
+            }
+            while (list.get(last).getKey().compareTo(pivot) > 0) {
+                last--;
+            }
+            // If all elements have been swapped, continue to next iteration
+            if (first >= last) {
+                done = true;
+            } else {
+                //swap elements
+                MapEntry<String, List<Movie>> temp = list.get(first);
+                list.set(first, list.get(last));
+                list.set(last, temp);
+                //update first and last pointers
+                first++;
+                last--;
+            }
+        }
+        return last;
     }
     /**
      * radixSort algorithm to sort a list of movies by number of votes
      * @param list to be sorted
      */
     private void radixSort(List<Movie> list){
-        
+        // Find the max length, in number of digits
+        int numDigits = 0;
+        for (Movie movie : list) {
+            int nextDigits = (movie.getVotes() + "").length();
+            if (nextDigits > numDigits) {
+                numDigits = nextDigits;
+            }
+        }
+        //Start with least significant digits
+        int powTen = 1;
+        for (int digitIndex = 0; digitIndex < numDigits; digitIndex++) {
+            ArrayList<Movie>[] buckets = new ArrayList[10];
+            for (int i = 0; i < 10; i++) {
+                buckets[i] = new ArrayList<>();
+            }
+            for (Movie movie : list) {
+                int bucketIndex = (movie.getVotes() / powTen) % 10;
+                buckets[bucketIndex].add(movie);
+            }
+            int listIndex = 0;
+            for (int i = 0; i < 10; i++) {
+                for (Movie movie : buckets[i]) {
+                    list.set(listIndex, movie);
+                    listIndex++;
+                }
+            }
+            powTen *= 10;
+        }
     }
     /**
      * Method to find the maximum value of the number of votes in a list of movies
@@ -187,7 +246,34 @@ public class MovieManager {
      * uses the value of the rating multiplied by 10 as an int to select the bucket
      */
     private void bucketSort(List<Movie> list){
-        
+        //Find the highest rating in the list
+        int maxRating = 0;
+        for (Movie movie : list) {
+            int nextRating = (int) movie.getRating() * 10;
+            if (nextRating > maxRating) {
+                maxRating = nextRating;
+            }
+        }
+        //Create enough buckets to hold 0 to that rating, loop through movies and fill buckets
+        ArrayList<Movie>[] buckets = new ArrayList[maxRating + 1];
+        for (Movie movie : list) {
+            int rating = (int) movie.getRating() * 10;
+            if (buckets[rating] == null) {
+                buckets[rating] = new ArrayList<Movie>();
+            }
+            buckets[rating].add(movie);
+        }
+        //
+        int listIndex = 0;
+        for (int i = 0; i < buckets.length; i++) {
+            ArrayList<Movie> bucket = buckets[i];
+            if (bucket != null) {
+                for (Movie movie : bucket) {
+                    list.set(listIndex, movie);
+                    listIndex++;
+                }
+            }
+        }
     }
     /**
      * Method to print performance measurements of the hash tables
