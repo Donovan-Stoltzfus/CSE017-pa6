@@ -77,6 +77,7 @@ public class MovieManager {
         if (list == null) {
             return new ArrayList<Movie>();
         }
+        list.sort(MovieComparators.byRatingThenVotes());
         return list;
     }
     /**
