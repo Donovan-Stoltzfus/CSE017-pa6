@@ -87,8 +87,13 @@ public class MovieManager {
      * @return the list of the n top rated (rating then votes) movies of the given genre
      */
     public List<Movie> getTopMovies(String genre, int n){
-        return null;
-
+        List<Movie> movieList = moviesByGenre.get(genre);
+        ArrayList<Movie> topMovies = new ArrayList<>();
+        movieList.sort(MovieComparators.byRatingThenVotes());
+        for (int i = 0; i < n; i++) {
+            topMovies.add(movieList.get(i));
+        }
+        return topMovies;
     }
     /**
      * Method to get the list of highly rated movies
@@ -97,7 +102,20 @@ public class MovieManager {
      * @return the list of movies meeting the given crietria sorted by rating in descending order
      */
     public List<Movie> findHighlyRatedMovies(double minRating, int minVotes){
-       return null;
+        List<Movie> topMovies = new ArrayList<>();
+        List<Double> ratings = moviesByRating.keySet();
+        for (Double rating : ratings) {
+            if (rating >= minRating) {
+                List<Movie> movies = moviesByRating.get(rating);
+                for (Movie movie : movies) {
+                    if (movie.getVotes() >= minVotes) {
+                        topMovies.add(movie);
+                    }
+                }
+            }
+        }
+        topMovies.sort(MovieComparators.byRating());
+        return topMovies;
     }
     /**
      * Sort the list of movies by genre, then by number of votes, and finally by rating
