@@ -20,7 +20,7 @@ public class MovieComparators {
      * @return a comparator that compares two movies by rating in descending order, then by number of votes in descending order
      */
     public static Comparator<Movie> byRatingThenVotes(){
-        return Comparator.comparing(Movie::getRating).reversed()
+        return Comparator.comparing(Movie::getRating)
                          .thenComparing(Movie::getVotes).reversed();
     }
 }
