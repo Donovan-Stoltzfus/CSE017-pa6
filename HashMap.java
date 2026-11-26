@@ -271,18 +271,15 @@ public class HashMap <K, V> {
 	 * @return the average size of the buckets of the hash table
 	 */
 	public int getAverageChainLength(){
-		if (size == 0) {
-			return 0;
-		}
 		int total = 0;
+		int numBuckets = 0;
 		for (LinkedList<MapEntry<K, V>> ll : hashTable) {
 			if (ll != null) {
-				for (MapEntry<K, V> entry : ll) {
-					total++;
-				}
+				total += ll.size();
+				numBuckets++;
 			}
 		}
-		return total / size;
+		return total / numBuckets;
 	}
 
 	/**
@@ -293,10 +290,7 @@ public class HashMap <K, V> {
 		int maxLength = 0;
 		for (LinkedList<MapEntry<K, V>> ll : hashTable) {
 			if (ll != null) {
-				int bucketLength = 0;
-				for (MapEntry<K, V> entry : ll) {
-					bucketLength++;
-				}
+				int bucketLength = ll.size();
 				if (bucketLength > maxLength) {
 					maxLength = bucketLength;
 				}
@@ -313,18 +307,24 @@ public class HashMap <K, V> {
 		if (size == 0) {
 			return null;
 		}
-		int[] list = new int[size];
-		for (int i = 0; i < size; i++) {
-			LinkedList<MapEntry<K, V>> ll = hashTable[i];
+		ArrayList<Integer> sizes = new ArrayList<>();
+		int maxSize = 0;
+		for (LinkedList<MapEntry<K, V>> ll : hashTable) {
 			if (ll != null) {
-				int bucketLength = 0;
-				for (MapEntry<K, V> entry : ll) {
-					bucketLength++;
+				int nextSize = ll.size();
+				sizes.add(nextSize);
+				if (nextSize > maxSize) {
+					maxSize = nextSize;
 				}
-				list[i] = bucketLength;
+			} else {
+				sizes.add(0);
 			}
 		}
-		return list;
+		int[] distribution = new int[maxSize + 1];
+		for (Integer size : sizes) {
+			distribution[size]++;
+		}
+		return distribution;
 	}
     /**
      * Method to print the hashmap performance results
