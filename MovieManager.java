@@ -124,17 +124,17 @@ public class MovieManager {
      */
     public List<MapEntry<String, List<Movie>>> sortMoviesByGenreThenVotesThenRating(){
         if(moviesByGenre != null){
-          List<MapEntry<String,List<Movie>>> allMovies = moviesByGenre.toList();
-          quickSort(allMovies, 0, allMovies.size()-1);
-        
-          for(MapEntry<String,List<Movie>> me: allMovies){
-            radixSort(me.getValue());
-          }
-          for(MapEntry<String,List<Movie>> me: allMovies){
-            bucketSort(me.getValue());
-          }
-        
-          return allMovies;
+            List<MapEntry<String,List<Movie>>> allMovies = moviesByGenre.toList();
+            quickSort(allMovies, 0, allMovies.size()-1);
+            
+            for(MapEntry<String,List<Movie>> me: allMovies){
+                radixSort(me.getValue());
+            }
+            for(MapEntry<String,List<Movie>> me: allMovies){
+                bucketSort(me.getValue());
+            }
+            
+            return allMovies;
         }
         return null;
     }
@@ -205,13 +205,13 @@ public class MovieManager {
         System.out.printf("%-10s\t%-10s\t%-10s\t%-12s\t%-12s\t%-15s\t%-15s\n", "HashMap", "Size", "Capacity", "LoadFactor", "RehashCount", "AverageChain", "LongestChain");
         System.out.printf("%-10s\t", "moviesByID");
         if(moviesByID != null)
-           moviesByID.printStatistics();
+            moviesByID.printStatistics();
         System.out.printf("%-10s\t", "moviesByGenre");
         if(moviesByGenre != null)
-           moviesByGenre.printStatistics();
+            moviesByGenre.printStatistics();
         System.out.printf("%-10s\t", "moviesByRating");
         if(moviesByRating != null)
-           moviesByRating.printStatistics();
+            moviesByRating.printStatistics();
     }
     /**
      * Method to print the distribution of entries in the three hash tables
@@ -220,15 +220,15 @@ public class MovieManager {
     public void printDistribution(){
         System.out.println("Distribution moviesByID");
         if(moviesByID != null)
-          printDistribution(moviesByID);
+            printDistribution(moviesByID);
         System.out.println("-".repeat(100));
         System.out.println("Distribution moviesByGenre");
         if(moviesByGenre != null)
-           printDistribution(moviesByGenre);
+            printDistribution(moviesByGenre);
         System.out.println("-".repeat(100));
         System.out.println("Distribution moviesByRating");
         if(moviesByRating != null)
-           printDistribution(moviesByRating);
+            printDistribution(moviesByRating);
     }
     /**
      * Private method to print the distribution of entries of a given hash table
