@@ -336,7 +336,15 @@ public class MovieManager {
      * invokes getDistribution() on each hash table and prints the elements of the returned array on the same line
      */
     private <K,V> void printDistribution(HashMap<K,V> hm){
-        
+        int[] distribution = hm.getDistribution();
+        for (int i = 0; i < distribution.length; i++) {
+            System.out.printf("%-8d", i);
+        }
+        System.out.println();
+        for (int i = 0; i < distribution.length; i++) {
+            System.out.printf("%-8d", distribution[i]);
+        }
+        System.out.println();
     }
 
 }
