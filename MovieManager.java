@@ -13,6 +13,7 @@ public class MovieManager {
      * Constructor with two parameters
      * @param initialCapacity of the three hashmaps
      * @param loadFactor the load factor of the three hashmaps
+     * O(logn)
      */
     public MovieManager(int initialCapacity, double loadFactor){
         moviesByID = new HashMap<Integer, Movie>(initialCapacity, loadFactor);
@@ -22,6 +23,7 @@ public class MovieManager {
     /**
      * Method to read the movie information from a CSV file
      * @param filename the file to read data from
+     * O(n)
      */
     public void loadMovies(String filename){
         try {
@@ -51,6 +53,7 @@ public class MovieManager {
      * Method to lookup a movie using the id
      * @param id the id of the movie being looked up
      * @return the movie object if found, null otherwise
+     * O(1)
      */
     public Movie findMovieByID(int id){
         return moviesByID.get(id);
@@ -59,6 +62,7 @@ public class MovieManager {
      * Method to get the list of movies of a given genre
      * @param genre the genre being looked up
      * @return the list of movies of the given genre
+     * O(1)
      */
     public List<Movie> getMoviesByGenre(String genre){
         List<Movie> list = moviesByGenre.get(genre);
@@ -71,13 +75,13 @@ public class MovieManager {
      * Method to get the list of movies of a given rating
      * @param rating the genre being looked up
      * @return the list of movies of the given rating
+     * O(1)
      */
     public List<Movie> getMoviesByRating(double rating){
         List<Movie> list = moviesByRating.get(rating);
         if (list == null) {
             return new ArrayList<Movie>();
         }
-        list.sort(MovieComparators.byRatingThenVotes());
         return list;
     }
     /**
@@ -85,6 +89,7 @@ public class MovieManager {
      * @param genre of the movies being looked up
      * @param n the number of movies to return
      * @return the list of the n top rated (rating then votes) movies of the given genre
+     * O(nlogn)
      */
     public List<Movie> getTopMovies(String genre, int n){
         List<Movie> movieList = moviesByGenre.get(genre);
@@ -100,6 +105,7 @@ public class MovieManager {
      * @param minRating the minimum rating the movies should have
      * @param minVotes the minimum number of votes the movies should have
      * @return the list of movies meeting the given crietria sorted by rating in descending order
+     * O(n)
      */
     public List<Movie> findHighlyRatedMovies(double minRating, int minVotes){
         List<Movie> topMovies = new ArrayList<>();
@@ -121,6 +127,7 @@ public class MovieManager {
      * Sort the list of movies by genre, then by number of votes, and finally by rating
      * uses quicksort to sort by genre, radix sort to sort by number of votes, and bucket sort to sort by rating
      * @return the list of movies sorted by genre in ascending order, number of votes in ascending order, then by rating in ascending order
+     * O(nlogn)
      */
     public List<MapEntry<String, List<Movie>>> sortMoviesByGenreThenVotesThenRating(){
         if(moviesByGenre != null){
@@ -143,6 +150,7 @@ public class MovieManager {
      * @param list the list of movies to be sorted
      * @param start the index of the start of the current part
      * @param end the index of the end of the current part
+     * O(nlogn)
      */
     private void quickSort(List<MapEntry<String, List<Movie>>> list, int first, int last){
         //Base case --> only one element in list, so list is sorted
@@ -160,6 +168,7 @@ public class MovieManager {
      * @param first the starting index of the part to partion in list
      * @param last the ending index of the part to partition in list
      * @return the index of the pivot
+     * O(n)
      */
     private int partition(List<MapEntry<String, List<Movie>>> list, int first, int last){
         int midpoint = first + (last - first) / 2;
@@ -192,6 +201,7 @@ public class MovieManager {
     /**
      * radixSort algorithm to sort a list of movies by number of votes
      * @param list to be sorted
+     * O(n)
      */
     private void radixSort(List<Movie> list){
         // Find the max length, in number of digits
@@ -227,6 +237,7 @@ public class MovieManager {
      * Method to find the maximum value of the number of votes in a list of movies
      * @param list of the movies
      * @return the largest value of number of votes
+     * O(n)
      */
     private int maxVotes(List<Movie> list){
         int maxVotes = 0;
@@ -242,6 +253,7 @@ public class MovieManager {
      * Method to find the maximum value of the ratings in list
      * @param list the list of movies
      * @return the largest value of the ratings multiplied by 10 and returned as an int
+     * O(n)
      */
     private int maxRating(List<Movie> list){
         int maxRating = 0;
@@ -258,6 +270,7 @@ public class MovieManager {
      * bucketSort algorithm to sort a list of movies by rating
      * @param list the list of movies to be sorted
      * uses the value of the rating multiplied by 10 as an int to select the bucket
+     * O(n)
      */
     private void bucketSort(List<Movie> list){
         //Find the highest rating in the list
@@ -299,6 +312,7 @@ public class MovieManager {
      * 5. number of rehash operations
      * 6. average chain length
      * 7. longest chain length
+     * O(n)
      */
     public void printStatistics(){
         System.out.println("Performance of the three hashmaps");
@@ -316,6 +330,7 @@ public class MovieManager {
     /**
      * Method to print the distribution of entries in the three hash tables
      * invokes the private method printDistribution for each hash table
+     * O(n)
      */
     public void printDistribution(){
         System.out.println("Distribution moviesByID");
@@ -334,6 +349,7 @@ public class MovieManager {
      * Private method to print the distribution of entries of a given hash table
      * @param hm the hashmap for which the distribution is printed
      * invokes getDistribution() on each hash table and prints the elements of the returned array on the same line
+     * O(n)
      */
     private <K,V> void printDistribution(HashMap<K,V> hm){
         int[] distribution = hm.getDistribution();

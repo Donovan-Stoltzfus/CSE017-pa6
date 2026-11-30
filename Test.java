@@ -1,3 +1,15 @@
+/*
+5. The moviesByID hashmap is somewhat evenly spread out, but the other two, moviesByGenre and moviesByRating, are heavily concentrated in
+just a few buckets, which is pretty bad for efficiency. In moviesByRating, virtually all the entries ended up in bucket zero, which makes
+it not much better than a linked list for runtime efficiency. This probably means the hash code process needs to be improved to randomize
+the bucket indexes more evenly for different keys. 
+*/
+
+/*
+6. increasing the load factor made a slight difference for moviesByID and moviesByGenre, decreasing their longest chain size and rehash
+count, but made no difference for moviesByRating, which still has inefficient long chains of concentrated entries, probably indicating a
+better hash function is needed to randomize things more evenly
+*/
 import java.util.List;
 public class Test{
     public static void main(String[] args){

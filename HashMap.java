@@ -220,6 +220,7 @@ public class HashMap <K, V> {
 	 * Method to search for a value in the hashTable
 	 * @param value being searched in the hash table
 	 * @return true if value was found, false otherwise
+	 * O(n)
 	 */
 	public boolean containsValue(V value){
 		for (LinkedList<MapEntry<K, V>> ll : hashTable) {
@@ -237,6 +238,7 @@ public class HashMap <K, V> {
 	/**
 	 * Method to return the list of keys in a list
 	 * @return a list of the keys in the hash table
+	 * O(n)
 	 */
 	public List<K> keySet(){
 		List<K> keys = new ArrayList<>();
@@ -253,6 +255,7 @@ public class HashMap <K, V> {
 	/**
 	 * Method to return the values in a list
 	 * @return a list of the values in the hash table
+	 * O(n)
 	 */
 	public List<V> values(){
 		List<V> values = new ArrayList<>();
@@ -269,6 +272,7 @@ public class HashMap <K, V> {
 	/**
 	 * Method to get the average length of the buckets
 	 * @return the average size of the buckets of the hash table
+	 * O(k) where k is the number of buckets in the hashmap
 	 */
 	public int getAverageChainLength(){
 		int total = 0;
@@ -285,6 +289,7 @@ public class HashMap <K, V> {
 	/**
 	 * Method to get the size of the longest bucket
 	 * @return the maximum size of the buckets of the hash table
+	 * O(k) where k is the number of buckets in the hashmap
 	 */
 	public int getLongestChainLength(){
 		int maxLength = 0;
@@ -302,6 +307,7 @@ public class HashMap <K, V> {
 	/**
 	 * Method to get the distribution of the data in the hashtable
 	 * @return an array where the element at index i is the number of buckets with size i
+	 * O(k) where k is the number of buckets in the hashmap
 	 */
 	public int[] getDistribution(){
 		if (size == 0) {
@@ -329,6 +335,7 @@ public class HashMap <K, V> {
     /**
      * Method to print the hashmap performance results
      * size, capacity, number of rehash operations, average chain length, longest chain
+	 * O(k) where k is the number of buckets in the hashmap
      */
     public void printStatistics(){
         System.out.printf("%-10d\t%-10d\t%-10.2f\t%-12d\t%-15d\t%-10d\n", 
